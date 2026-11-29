@@ -79,6 +79,7 @@ namespace Algebra_II_TP02
         #endregion
 
         #region Cocktail
+        // O n^2
         public static void Cocktail<T>(T[] array) where T : IComparable
         {
             bool swapped;
@@ -113,6 +114,40 @@ namespace Algebra_II_TP02
                 start++;
 
             } while (swapped == true);
+        }
+        #endregion
+
+        #region Quick
+        // O n log n
+        // O n^2 si ya está ordenado o invertido
+        public static void Quick<T>(T[] array) where T : IComparable
+        {
+            QuickSort(array, 0, array.Length - 1);
+        }
+        private static void QuickSort<T>(T[] array, int start, int end) where T : IComparable
+        {
+            if (start < end)
+            {
+                int partition = QuickPartition(array, start, end);
+                QuickSort(array, start, partition - 1);
+                QuickSort(array, partition + 1, end);
+            }
+        }
+        private static int QuickPartition<T>(T[] array, int start, int end) where T : IComparable
+        {
+            int pivot = end;
+            int i = start - 1;
+
+            for (int j = start; j < end; j++)
+            {
+                if (array[j].CompareTo(array[pivot]) < 0)
+                {
+                    i++;
+                    Swap(array, i, j);
+                }
+            }
+            Swap(array, i + 1, end);
+            return i + 1;
         }
         #endregion
     }
