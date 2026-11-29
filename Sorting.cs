@@ -16,7 +16,21 @@ namespace Algebra_II_TP02
         #endregion
 
         #region Bitonic
-        // O(n log^2 n)
+        /*
+         * Divide el array en dos y ordena una mitad ascendentemente y la otra descendentemente. Luego, mezcla estas dos mitades, ordenándolas en el proceso. 
+         * Esto se repite recursivamente.
+         * 
+         * Time: 
+         *  Best    O(n log^2 n)
+         *  Worst   O(n log^2 n)
+         *  Average O(n log^2 n)
+         *  
+         * Memory:
+         *  O(log n) debido al espacio en el stack por la recursividad
+         *  
+         * Notes:
+         *  Funciona muy bien en hardware de procesamiento paralelo
+         */
         public static void Bitonic<T>(T[] array) where T : IComparable
         {
             if ((array.Length & (array.Length - 1)) != 0)
@@ -59,7 +73,17 @@ namespace Algebra_II_TP02
         #endregion
 
         #region Selection
-        // O n^2
+        /*
+         * Busca el menor elemento en el array y lo va moviendo al inicio.
+         * 
+         * Time: 
+         *  Best    O(n^2)
+         *  Worst   O(n^2)
+         *  Average O(n^2)
+         *  
+         * Memory:
+         *  O(1)
+         */
         public static void Selection<T>(T[] array) where T : IComparable
         {
             for (int i = 0; i < array.Length - 1; i++)
@@ -79,7 +103,17 @@ namespace Algebra_II_TP02
         #endregion
 
         #region Cocktail
-        // O n^2
+        /*
+         * Itera hacia adelante, swappeando el numero más grande, y luego hacia atrás con el más chico hasta que esté ordenado
+         * 
+         * Time: 
+         *  Best    O(n)
+         *  Worst   O(n^2)
+         *  Average O(n^2)
+         *  
+         * Memory:
+         *  O(1)
+         */
         public static void Cocktail<T>(T[] array) where T : IComparable
         {
             bool swapped;
@@ -118,8 +152,23 @@ namespace Algebra_II_TP02
         #endregion
 
         #region Quick
-        // O n log n
-        // O n^2 si ya está ordenado o invertido
+        /*
+         * Elige un elemento de pivote y compara el array en base a este, ubicando los elementos más pequeños al inicio de la secuencia
+         * y finalmente agregando el pivote al final. Esto se repite recursivamente hasta que se ordene por completo.
+         * 
+         * Time: 
+         *  Best    O(n log n)
+         *  Worst   O(n^2)
+         *  Average O(n log n)
+         *  
+         * Memory:
+         *  Best    O(log n) por el espacio en el stack por la recursividad
+         *  Worst   O(n) si las particiones están muy desbalanceadas
+         *  
+         * Notes:
+         *  El peor caso en tiempo sucede si se elige como pivote el elemento más grande o más chico repetidamente.
+         *  Suele pasar en arrays ya ordenados.
+         */
         public static void Quick<T>(T[] array) where T : IComparable
         {
             QuickSort(array, 0, array.Length - 1);
@@ -148,6 +197,32 @@ namespace Algebra_II_TP02
             }
             Swap(array, i + 1, end);
             return i + 1;
+        }
+        #endregion
+
+        #region Radix LSD
+        /*
+         * Elige un elemento de pivote y compara el array en base a este, ubicando los elementos más pequeños al inicio de la secuencia
+         * y finalmente agregando el pivote al final. Esto se repite recursivamente hasta que se ordene por completo.
+         * 
+         * Time: 
+         *  Best    O(d * (n + b)), siendo d el numero de digitos, n el numero de elementos, y b la base del sistema de numeros (por lo general, 10)
+         *  Worst   O(d * (n + b))
+         *  Average O(d * (n + b))
+         *  
+         * Memory:
+         *  O(n + b)
+         *  
+         * Notes:
+         *  El peor caso en tiempo sucede si se elige como pivote el elemento más grande o más chico repetidamente.
+         *  Suele pasar en arrays ya ordenados.
+         */
+
+        // Tiempo 
+        // Espacio O(n + b)
+        public static void RadixLSD(int[] array)
+        {
+
         }
         #endregion
     }
