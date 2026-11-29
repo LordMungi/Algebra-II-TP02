@@ -7,6 +7,8 @@ namespace Algebra_II_TP02
     public static class Sorting
     {
         #region General
+        private static readonly Random rand = new Random();
+
         private static void Swap<T>(T[] array, int i, int j) 
         {
             T temp = array[i];
@@ -22,6 +24,24 @@ namespace Algebra_II_TP02
                     max = array[i]; 
             }
             return max;
+        }
+        private static bool IsSorted<T>(T[] array) where T : IComparable
+        {
+            int i = 0;
+            while (i < array.Length - 1)
+            {
+                if (array[i].CompareTo(array[i + 1]) > 0)
+                    return false;
+                i++;
+            }
+            return true;
+        }
+        private static void Shuffle<T>(T[] array)
+        {
+            for (int i = 0; i < array.Length; i++)
+            {
+                Swap(array, i, rand.Next(0, array.Length));
+            }
         }
         #endregion
 
@@ -287,6 +307,25 @@ namespace Algebra_II_TP02
                     array[j] = aux;
                 }
             }
+        }
+        #endregion
+
+        #region Bogo
+        /*
+         * Reorganiza el array aleatoriamente y comprueba si está ordenado
+         * 
+         * Time: 
+         *  Best    O(n) cuando está ya ordenado
+         *  Average O(n*n!)
+         *  Worst   O(?) no tiene límite 
+         *  
+         * Memory:
+         *  O(1)
+         */
+        public static void Bogo<T>(T[] array) where T : IComparable
+        {
+            while (!IsSorted(array))
+                Shuffle(array);
         }
         #endregion
     }
