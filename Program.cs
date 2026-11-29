@@ -8,7 +8,7 @@
 
             Console.WriteLine("Bitonic");
             PrintArray("Desordenado:", array);
-            Sorting.Bogo(array);
+            Sorting.RadixMSD(array);
             PrintArray("Ordenado:", array);
 
         }

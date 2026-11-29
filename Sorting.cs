@@ -248,10 +248,10 @@ namespace Algebra_II_TP02
 
             for (int exponent = 1; max / exponent > 0; exponent *= 10)
             {
-                RadixCount(array, exponent);
+                RadixLSDCount(array, exponent);
             }
         }
-        private static void RadixCount(int[] array, int exponent)
+        private static void RadixLSDCount(int[] array, int exponent)
         {
             int[] output = new int[array.Length];
             int[] count = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
@@ -267,8 +267,8 @@ namespace Algebra_II_TP02
             for (int i = array.Length - 1; i >= 0; i--)
             {
                 // Se copia el valor de array[i] en output en la posición determinada por Count en base al dígito que tiene array[i]
-                output[count[(array[i] / exponent % 10)] - 1] = array[i];
-                count[(array[i] / exponent % 10)]--;
+                output[count[array[i] / exponent % 10] - 1] = array[i];
+                count[array[i] / exponent % 10]--;
             }
 
             for (int i = 0; i < array.Length; i++)
@@ -326,6 +326,56 @@ namespace Algebra_II_TP02
         {
             while (!IsSorted(array))
                 Shuffle(array);
+        }
+        #endregion
+
+        #region Radix MSD
+        /*
+         * Compara los elementos en base a los dígitos, en vez de al elemento entero en sí. Funciona como el LSD, pero empieza por los dígitos más grandes
+         * 
+         * Time: 
+         *  Best    O(n) 
+         *  Average O(d * (n + b))
+         *  Worst   O(d * (n + b))
+         *  
+         * Memory:
+         *  O(n + db)
+         */
+        public static void RadixMSD(int[] array)
+        {
+            int max = GetMax(array);
+            int exponent = 1;
+
+            while (max / exponent >= 10)
+                exponent *= 10;
+
+            RadixMSDCount(array, 0, array.Length, exponent);
+        }
+        private static void RadixMSDCount(int[] array, int start, int end, int exponent)
+        {
+            if (end - start <= 1 || exponent <= 0)
+                return;
+
+            int[] count = new int[10];
+            int[] output = new int[end - start + 1];
+
+            for (int i = start; i < end; i++)
+                count[array[i] / exponent % 10]++;
+
+            for (int i = 1; i < 10; i++)
+                count[i] += count[i - 1];
+
+            for (int i = end - 1; i >= start; i--)
+            {
+                output[count[array[i] / exponent % 10] - 1] = array[i];
+                count[array[i] / exponent % 10]--;
+            }
+
+            for (int i = start; i < end; i++)
+                array[i] = output[i - start];
+
+            for (int i = 0; i < 10; i++)
+                RadixMSDCount(array, start + count[i], i < 9 ? start + count[i + 1] : end, exponent / 10);
         }
         #endregion
     }
