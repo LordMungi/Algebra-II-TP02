@@ -7,11 +7,21 @@ namespace Algebra_II_TP02
     public static class Sorting
     {
         #region General
-        private static void Swap<T>(T[] array, int i, int j)
+        private static void Swap<T>(T[] array, int i, int j) 
         {
             T temp = array[i];
             array[i] = array[j];
             array[j] = temp;
+        }
+        private static T GetMax<T>(T[] array) where T : IComparable
+        {
+            T max = array[0];
+            for (int i = 1; i < array.Length; i++)
+            {
+                if (max.CompareTo(array[i]) < 0)
+                    max = array[i]; 
+            }
+            return max;
         }
         #endregion
 
@@ -202,8 +212,7 @@ namespace Algebra_II_TP02
 
         #region Radix LSD
         /*
-         * Elige un elemento de pivote y compara el array en base a este, ubicando los elementos más pequeños al inicio de la secuencia
-         * y finalmente agregando el pivote al final. Esto se repite recursivamente hasta que se ordene por completo.
+         * Compara los elementos en base a los dígitos, en vez de al elemento entero en sí. 
          * 
          * Time: 
          *  Best    O(d * (n + b)), siendo d el numero de digitos, n el numero de elementos, y b la base del sistema de numeros (por lo general, 10)
@@ -212,17 +221,38 @@ namespace Algebra_II_TP02
          *  
          * Memory:
          *  O(n + b)
-         *  
-         * Notes:
-         *  El peor caso en tiempo sucede si se elige como pivote el elemento más grande o más chico repetidamente.
-         *  Suele pasar en arrays ya ordenados.
          */
-
-        // Tiempo 
-        // Espacio O(n + b)
         public static void RadixLSD(int[] array)
         {
+            int max = GetMax(array);
 
+            for (int exponent = 1; max / exponent > 0; exponent *= 10)
+            {
+                RadixCount(array, exponent);
+            }
+        }
+        private static void RadixCount(int[] array, int exponent)
+        {
+            int[] output = new int[array.Length];
+            int[] count = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+            // Cuenta cuántos elementos hay que contengan ese dígito
+            for (int i = 0; i < array.Length; i++)
+                count[array[i] / exponent % 10]++;
+
+            // Suma la cantidad de elementos de cada dígito anterior para obtener la posición en el array de output del último elemento con ese dígito
+            for (int i = 1; i < 10; i++)
+                count[i] += count[i - 1];
+
+            for (int i = array.Length - 1; i >= 0; i--)
+            {
+                // Se copia el valor de array[i] en output en la posición determinada por Count en base al dígito que tiene array[i]
+                output[count[(array[i] / exponent % 10)] - 1] = array[i];
+                count[(array[i] / exponent % 10)]--;
+            }
+
+            for (int i = 0; i < array.Length; i++)
+                array[i] = output[i];
         }
         #endregion
     }
