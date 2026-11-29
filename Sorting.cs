@@ -1,4 +1,5 @@
 ﻿
+using System.Diagnostics;
 using System.Runtime.ExceptionServices;
 
 namespace Algebra_II_TP02
@@ -74,6 +75,44 @@ namespace Algebra_II_TP02
                 if (minIndex != i)
                     Swap(array, i, minIndex);
             }
+        }
+        #endregion
+
+        #region Cocktail
+        public static void Cocktail<T>(T[] array) where T : IComparable
+        {
+            bool swapped;
+            int start = 0;
+            int end = array.Length;
+
+            do
+            {
+                swapped = false;
+
+                for (int i = start; i < end - 1; i++)
+                {
+                    if (array[i].CompareTo(array[i + 1]) > 0)
+                    {
+                        swapped = true;
+                        Swap(array, i, i + 1);
+                    }
+                }
+                end--;
+
+                if (!swapped)
+                    break;
+
+                for (int i = end - 1; i >= start; i--)
+                {
+                    if (array[i].CompareTo(array[i + 1]) > 0)
+                    {
+                        swapped = true;
+                        Swap(array, i, i + 1);
+                    }
+                }
+                start++;
+
+            } while (swapped == true);
         }
         #endregion
     }
