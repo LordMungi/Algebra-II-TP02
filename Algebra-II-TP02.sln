@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37906.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Algebra-II-TP02", "Algebra-II-TP02.csproj", "{16DDF699-58C3-4BED-9241-A83FE3A9FF7C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{16DDF699-58C3-4BED-9241-A83FE3A9FF7C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16DDF699-58C3-4BED-9241-A83FE3A9FF7C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16DDF699-58C3-4BED-9241-A83FE3A9FF7C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16DDF699-58C3-4BED-9241-A83FE3A9FF7C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C1AFEA16-1975-41D9-B641-DDD90E52BD6E}
+	EndGlobalSection
+EndGlobal
