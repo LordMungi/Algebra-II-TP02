@@ -56,5 +56,25 @@ namespace Algebra_II_TP02
             BitonicMerge(array, first + c, c, ascending);
         }
         #endregion
+
+        #region Selection
+        // O n^2
+        public static void Selection<T>(T[] array) where T : IComparable
+        {
+            for (int i = 0; i < array.Length - 1; i++)
+            {
+                int minIndex = i;
+
+                for (int j = i + 1; j < array.Length; j++)
+                {
+                    if (array[j].CompareTo(array[minIndex]) < 0)
+                        minIndex = j;
+                }
+
+                if (minIndex != i)
+                    Swap(array, i, minIndex);
+            }
+        }
+        #endregion
     }
 }
