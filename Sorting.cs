@@ -32,8 +32,8 @@ namespace Algebra_II_TP02
          * 
          * Time: 
          *  Best    O(n log^2 n)
-         *  Worst   O(n log^2 n)
          *  Average O(n log^2 n)
+         *  Worst   O(n log^2 n)
          *  
          * Memory:
          *  O(log n) debido al espacio en el stack por la recursividad
@@ -88,8 +88,8 @@ namespace Algebra_II_TP02
          * 
          * Time: 
          *  Best    O(n^2)
-         *  Worst   O(n^2)
          *  Average O(n^2)
+         *  Worst   O(n^2)
          *  
          * Memory:
          *  O(1)
@@ -118,8 +118,8 @@ namespace Algebra_II_TP02
          * 
          * Time: 
          *  Best    O(n)
-         *  Worst   O(n^2)
          *  Average O(n^2)
+         *  Worst   O(n^2)
          *  
          * Memory:
          *  O(1)
@@ -168,8 +168,8 @@ namespace Algebra_II_TP02
          * 
          * Time: 
          *  Best    O(n log n)
-         *  Worst   O(n^2)
          *  Average O(n log n)
+         *  Worst   O(n^2)
          *  
          * Memory:
          *  Best    O(log n) por el espacio en el stack por la recursividad
@@ -216,8 +216,8 @@ namespace Algebra_II_TP02
          * 
          * Time: 
          *  Best    O(d * (n + b)), siendo d el numero de digitos, n el numero de elementos, y b la base del sistema de numeros (por lo general, 10)
-         *  Worst   O(d * (n + b))
          *  Average O(d * (n + b))
+         *  Worst   O(d * (n + b))
          *  
          * Memory:
          *  O(n + b)
@@ -253,6 +253,40 @@ namespace Algebra_II_TP02
 
             for (int i = 0; i < array.Length; i++)
                 array[i] = output[i];
+        }
+        #endregion
+
+        #region Shell
+        /*
+         * Compara elementos con un espacio entre medio, que se va reduciendo entre pasadas
+         * 
+         * Time: 
+         *  Best    O(n log n) cuando está casi ordenado
+         *  Average O(n^1.25)-O(n^1.5)
+         *  Worst   O(n^2) con espacios simples como n/2, n/4, 1
+         *  
+         * Memory:
+         *  O(1)
+         */
+        public static void Shell<T>(T[] array) where T : IComparable
+        {
+            int length = array.Length;
+            for (int gap = length / 2; gap > 0; gap/= 2)
+            {
+                for (int i = gap; i < length; i++)
+                {
+                    T aux = array[i];
+                    int j = i;
+
+                    // Mueve para adelante los elementos que sean menores a aux
+                    while (j >= gap && array[j - gap].CompareTo(aux) > 0)
+                    {
+                        array[j] = array[j - gap];
+                        j -= gap;
+                    }
+                    array[j] = aux;
+                }
+            }
         }
         #endregion
     }
