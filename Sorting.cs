@@ -651,5 +651,36 @@ namespace Algebra_II_TP02
             }
         }
         #endregion
+
+        #region Bubble
+        /*
+         * Hace varias pasadas comparando los valores y swappeandolos si son menores al siguiente, ordenando en cada pasada los últimos valores.
+         * 
+         * Time: 
+         *  Best    O(n) 
+         *  Average O(n^2)
+         *  Worst   O(n^2)
+         *  
+         * Memory:
+         *  O(1)
+         */
+        public static void Bubble<T>(T[] array) where T : IComparable
+        {
+            for (int i = 0; i < array.Length - 1; i++)
+            {
+                bool swapped = false;
+                for (int j = 1; j < array.Length - i; j++)
+                {
+                    if (array[j - 1].CompareTo(array[j]) > 0)
+                    {
+                        Swap(array, j - 1, j);
+                        swapped = true;
+                    }
+                }
+                if (!swapped)
+                    break;
+            }
+        }
+        #endregion
     }
 }
