@@ -10,7 +10,7 @@ namespace Algebra_II_TP02
         #region General
         private static readonly Random rand = new Random();
 
-        private static void Swap<T>(T[] array, int i, int j) 
+        private static void Swap<T>(T[] array, int i, int j)
         {
             T temp = array[i];
             array[i] = array[j];
@@ -22,7 +22,7 @@ namespace Algebra_II_TP02
             for (int i = 1; i < array.Length; i++)
             {
                 if (max.CompareTo(array[i]) < 0)
-                    max = array[i]; 
+                    max = array[i];
             }
             return max;
         }
@@ -71,7 +71,7 @@ namespace Algebra_II_TP02
         }
         private static void BitonicSort<T>(T[] array, int first, int count, bool ascending) where T : IComparable
         {
-            if (count <= 1)                                        
+            if (count <= 1)
                 return;
 
             int c = count / 2;
@@ -310,7 +310,7 @@ namespace Algebra_II_TP02
         public static void Shell<T>(T[] array) where T : IComparable
         {
             int length = array.Length;
-            for (int gap = length / 2; gap > 0; gap/= 2)
+            for (int gap = length / 2; gap > 0; gap /= 2)
             {
                 for (int i = gap; i < length; i++)
                 {
@@ -522,6 +522,82 @@ namespace Algebra_II_TP02
                     j--;
                 }
                 array[j + 1] = key;
+            }
+        }
+        #endregion
+
+        #region Merge
+        /*
+         * Divide el array en 2 recursivamente hasta tener divisiones de largo 1, y las vuelve a mezclar, ordenándolas en el proceso.
+         * 
+         * Time: 
+         *  Best    O(n log n) 
+         *  Average O(n log n)
+         *  Worst   O(n log n)
+         *  
+         * Memory:
+         *  O(n) por el espacio requerido para el array auxiliar
+         */
+        public static void Merge<T>(T[] array) where T : IComparable
+        {
+            MergeSort(array, 0, array.Length);
+        }
+        private static void MergeSort<T>(T[] array, int start, int end) where T : IComparable
+        {
+            if (end - start > 1)
+            {
+                int mid = start + (end - start) / 2;
+
+                MergeSort(array, start, mid);
+                MergeSort(array, mid, end);
+
+                MergeMerge(array, start, mid, end);
+            }
+        }
+        private static void MergeMerge<T>(T[] array, int start, int mid, int end) where T : IComparable
+        {
+            int halfL = mid - start;
+            int halfR = end - mid;
+
+            T[] left = new T[halfL];
+            T[] right = new T[halfR];
+
+            for (int i = 0; i < halfL; i++)
+                left[i] = array[start + i];
+            for (int i = 0; i < halfR; i++)
+                right[i] = array[mid + i];
+
+            int indexL = 0;
+            int indexR = 0;
+            int index = start;
+
+            while (indexL < halfL && indexR < halfR)
+            {
+                if (left[indexL].CompareTo(right[indexR]) <= 0)
+                {
+                    array[index] = left[indexL];
+                    indexL++;
+                }
+                else
+                {
+                    array[index] = right[indexR];
+                    indexR++;
+                }
+                index++;
+            }
+
+            while (indexL < halfL)
+            {
+                array[index] = left[indexL];
+                indexL++;
+                index++;
+            }
+
+            while (indexR < halfR)
+            {
+                array[index] = right[indexR];
+                indexR++;
+                index++;
             }
         }
         #endregion
