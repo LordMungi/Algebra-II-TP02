@@ -682,5 +682,35 @@ namespace Algebra_II_TP02
             }
         }
         #endregion
+
+        #region Gnome
+        /*
+         * Compara dos valores: si están ordenados, avanza al siguiente, si no, los swappea y vuelve uno hacia atrás
+         * 
+         * Time: 
+         *  Best    O(n) 
+         *  Average O(n^2)
+         *  Worst   O(n^2)
+         *  
+         * Memory:
+         *  O(1)
+         */
+        public static void Gnome<T>(T[] array) where T : IComparable
+        {
+            int i = 0;
+            while (i < array.Length)
+            {
+                if (i == 0)
+                    i++;
+                if (array[i].CompareTo(array[i - 1]) >= 0)
+                    i++;
+                else
+                {
+                    Swap(array, i, i - 1);
+                    i--;
+                }
+            }
+        }
+        #endregion
     }
 }
