@@ -455,5 +455,41 @@ namespace Algebra_II_TP02
             }
         }
         #endregion
+
+        #region Insertion
+        /*
+         * Compara los valores uno por uno, empezando por el índice 1 y comparando hacia atrás, y desplazando los valores si son mayores.
+         * 
+         * Time: 
+         *  Best    O(n) si la lista ya está ordenada 
+         *  Average O(n^2)
+         *  Worst   O(n^2)
+         *  
+         * Memory:
+         *  O(1)
+         */
+        public static void Insertion<T>(T[] array) where T : IComparable
+        {
+            Insertion(array, 0, array.Length);
+        }
+        private static void Insertion<T>(T[] array, int start, int end) where T : IComparable
+        {
+            if (end > array.Length)
+                throw new ArgumentOutOfRangeException();
+
+            for (int i = start + 1; i < end; i++)
+            {
+                T key = array[i];
+                int j = i - 1;
+
+                while (j >= start && array[j].CompareTo(key) > 0)
+                {
+                    array[j + 1] = array[j];
+                    j--;
+                }
+                array[j + 1] = key;
+            }
+        }
+        #endregion
     }
 }
