@@ -1,5 +1,6 @@
 ﻿
 using System.Diagnostics;
+using System.Numerics;
 using System.Runtime.ExceptionServices;
 
 namespace Algebra_II_TP02
@@ -399,7 +400,9 @@ namespace Algebra_II_TP02
 
         #region Intro
         /*
-         * Es un método híbrido que combina Insertion, Heap, y Quick Sort para definir el método más eficiente dependiendo de las condiciones
+         * Es un método híbrido que combina Insertion, Heap, y Quick Sort para definir el método más eficiente dependiendo de las condiciones,
+         * empieza usando Quick Sort hasta alcanzar un límite de profundidad, donde cambia a Heap Sort para evitar el peor caso del primero.
+         * Cuando una partición llega a 16 elementos o menos, cambia a Insertion, que es más eficiente en arreglos chicos.
          * 
          * Time: 
          *  Best    O(n log n) 
@@ -409,6 +412,23 @@ namespace Algebra_II_TP02
          * Memory:
          *  O(log n)
          */
+        public static void Intro<T>(T[] array) where T : IComparable
+        {
+            IntroSort(array, 0, array.Length, 2 * (int)Math.Floor(Math.Log2(array.Length)));
+        }
+        public static void IntroSort<T>(T[] array, int start, int end, int depthLimit) where T : IComparable
+        {
+            if (end - start <= 16)
+            {
+                Insertion(array, start, end);
+                return;
+            }
+
+            if (depthLimit == 0)
+            {
+                Heap(array, start, end);
+            }
+        }
         #endregion
 
         #region Heap
@@ -426,32 +446,41 @@ namespace Algebra_II_TP02
          */
         public static void Heap<T>(T[] array) where T : IComparable
         {
-            for (int i = array.Length / 2 - 1; i >= 0; i--)
-                HeapHeapify(array, array.Length, i);
+            Heap(array, 0, array.Length);
+        }
+        private static void Heap<T>(T[] array, int start, int end) where T : IComparable
+        {
+            if (end > array.Length)
+                throw new ArgumentOutOfRangeException();
 
-            for (int i = array.Length - 1; i > 0; i--)
+            int length = end - start;
+
+            for (int i = length / 2 - 1; i >= 0; i--)
+                HeapHeapify(array, length, i, start);
+
+            for (int i = length - 1; i > 0; i--)
             {
-                Swap(array, 0, i);
-                HeapHeapify(array, i, 0);
+                Swap(array, start, start + i);
+                HeapHeapify(array, i, 0, start);
             }
         }
-        private static void HeapHeapify<T>(T[] array, int length, int root) where T : IComparable
+        private static void HeapHeapify<T>(T[] array, int length, int root, int offset) where T : IComparable
         {
             int largest = root;
             int left = 2 * root + 1;
             int right = 2 * root + 2;
 
             // Compara el nodo raíz con sus dos hijos y define cuál es el largest
-            if (left < length && array[left].CompareTo(array[largest]) > 0)
+            if (left < length && array[left + offset].CompareTo(array[largest + offset]) > 0)
                 largest = left;
-            if (right < length && array[right].CompareTo(array[largest]) > 0)
+            if (right < length && array[right + offset].CompareTo(array[largest + offset]) > 0)
                 largest = right;
 
             if (largest != root)
             {
                 // Si el largest no es el root, swappea y recursa sobre la rama
-                Swap(array, root, largest);
-                HeapHeapify(array, length, largest);
+                Swap(array, root + offset, largest + offset);
+                HeapHeapify(array, length, largest, offset);
             }
         }
         #endregion
