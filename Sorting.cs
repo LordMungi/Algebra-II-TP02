@@ -214,6 +214,9 @@ namespace Algebra_II_TP02
         }
         private static int QuickPartition<T>(T[] array, int start, int end) where T : IComparable
         {
+            int medianIndex = QuickFindPivot(array, start, end);
+            Swap(array, medianIndex, end);
+
             int pivot = end;
             int i = start - 1;
 
@@ -227,6 +230,21 @@ namespace Algebra_II_TP02
             }
             Swap(array, i + 1, end);
             return i + 1;
+        }
+        private static int QuickFindPivot<T>(T[] array, int start, int end) where T : IComparable
+        {
+            int mid = start + (end - start / 2);
+
+            if (array[mid].CompareTo(array[start]) < 0)
+                Swap(array, start, mid);
+
+            if (array[end].CompareTo(array[start]) < 0)
+                Swap(array, start, end);
+
+            if (array[end].CompareTo(array[mid]) < 0)
+                Swap(array, mid, end);
+
+            return mid;
         }
         #endregion
 
@@ -377,6 +395,24 @@ namespace Algebra_II_TP02
             for (int i = 0; i < 10; i++)
                 RadixMSDCount(array, start + count[i], i < 9 ? start + count[i + 1] : end, exponent / 10);
         }
+        #endregion
+
+        #region Intro
+        /*
+         * Es un método híbrido que combina Insertion, Heap, y Quick Sort para definir el método más eficiente dependiendo de las condiciones
+         * 
+         * Time: 
+         *  Best    O(n log n) 
+         *  Average O(n log n)
+         *  Worst   O(n log n) al evitar el peor caso del quicksort (O(n^2))
+         *  
+         * Memory:
+         *  O(log n)
+         */
+        #endregion
+
+        #region Heap
+
         #endregion
     }
 }

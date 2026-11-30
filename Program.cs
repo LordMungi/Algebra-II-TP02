@@ -6,9 +6,8 @@
         {
             int[] array = { 9, 2, 3, 4, 1, 4, 5, 10 };
 
-            Console.WriteLine("Bitonic");
             PrintArray("Desordenado:", array);
-            Sorting.RadixMSD(array);
+            Sorting.Quick(array);
             PrintArray("Ordenado:", array);
 
         }
