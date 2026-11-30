@@ -526,6 +526,54 @@ namespace Algebra_II_TP02
         }
         #endregion
 
+        #region Adaptive Merge
+        /*
+         * Variante del Merge Sort que detecta secuencias ya ordenadas y las fusiona de a pares usando el mismo algoritmo de Merge, hasta encontrar una única 
+         * secuencia ordenada.
+         * 
+         * Time: 
+         *  Best    O(n) si ya está ordenado
+         *  Average O(n log n)
+         *  Worst   O(n log n)
+         *  
+         * Memory:
+         *  O(n) por los arrays auxiliares
+         */
+        public static void AdaptiveMerge<T>(T[] array) where T : IComparable
+        {
+            bool merged;
+
+            do
+            {
+                merged = false;
+                int start = 0;
+
+                while (start < array.Length)
+                {
+                    // Busca la primera secuencia ordenada comparando hasta encontrar uno menor
+                    int mid = start + 1;
+                    while (mid < array.Length && array[mid - 1].CompareTo(array[mid]) <= 0)
+                        mid++;
+
+                    // Si esa secuencia llega hasta el final, está ordenada por completo y ya puede salir
+                    if (mid == array.Length)
+                        break;
+
+                    // Busca la segunda secuencia
+                    int end = mid + 1;
+                    while (end < array.Length && array[end - 1].CompareTo(array[end]) <= 0)
+                        end++;
+
+                    MergeMerge(array, start, mid, end);
+                    merged = true;
+                    
+                    // Define el inicio del siguiente par de secuencias como el final de esta
+                    start = end;
+                }
+            } while (merged);
+        }
+        #endregion
+
         #region Merge
         /*
          * Divide el array en 2 recursivamente hasta tener divisiones de largo 1, y las vuelve a mezclar, ordenándolas en el proceso.
@@ -536,7 +584,7 @@ namespace Algebra_II_TP02
          *  Worst   O(n log n)
          *  
          * Memory:
-         *  O(n) por el espacio requerido para el array auxiliar
+         *  O(n) por los arrays auxiliares
          */
         public static void Merge<T>(T[] array) where T : IComparable
         {
@@ -571,6 +619,7 @@ namespace Algebra_II_TP02
             int indexR = 0;
             int index = start;
 
+            // Va lenando el array de output mezclando los valores de los arrays izquierdo y derecho en base al orden deseado
             while (indexL < halfL && indexR < halfR)
             {
                 if (left[indexL].CompareTo(right[indexR]) <= 0)
@@ -586,6 +635,7 @@ namespace Algebra_II_TP02
                 index++;
             }
 
+            // Agrega los elementos que sobraron al completarse uno de los arrays divididos
             while (indexL < halfL)
             {
                 array[index] = left[indexL];
