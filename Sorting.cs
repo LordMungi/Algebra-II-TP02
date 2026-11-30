@@ -412,7 +412,48 @@ namespace Algebra_II_TP02
         #endregion
 
         #region Heap
+        /*
+         * Crea un árbol binario y va comparando los nodos con sus hijos, llevando los valores máximos a la raíz del nodo, luego
+         * swappea esta raiz con el último espacio del array y vuelve a hacer lo mismo con los nodos que quedaron, ignorando este último.
+         * 
+         * Time: 
+         *  Best    O(n log n) 
+         *  Average O(n log n)
+         *  Worst   O(n log n)
+         *  
+         * Memory:
+         *  O(log n) por las llamadas recursivas
+         */
+        public static void Heap<T>(T[] array) where T : IComparable
+        {
+            for (int i = array.Length / 2 - 1; i >= 0; i--)
+                HeapHeapify(array, array.Length, i);
 
+            for (int i = array.Length - 1; i > 0; i--)
+            {
+                Swap(array, 0, i);
+                HeapHeapify(array, i, 0);
+            }
+        }
+        private static void HeapHeapify<T>(T[] array, int length, int root) where T : IComparable
+        {
+            int largest = root;
+            int left = 2 * root + 1;
+            int right = 2 * root + 2;
+
+            // Compara el nodo raíz con sus dos hijos y define cuál es el largest
+            if (left < length && array[left].CompareTo(array[largest]) > 0)
+                largest = left;
+            if (right < length && array[right].CompareTo(array[largest]) > 0)
+                largest = right;
+
+            if (largest != root)
+            {
+                // Si el largest no es el root, swappea y recursa sobre la rama
+                Swap(array, root, largest);
+                HeapHeapify(array, length, largest);
+            }
+        }
         #endregion
     }
 }
