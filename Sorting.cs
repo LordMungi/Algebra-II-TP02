@@ -416,7 +416,7 @@ namespace Algebra_II_TP02
         {
             IntroSort(array, 0, array.Length, 2 * (int)Math.Floor(Math.Log2(array.Length)));
         }
-        public static void IntroSort<T>(T[] array, int start, int end, int depthLimit) where T : IComparable
+        private static void IntroSort<T>(T[] array, int start, int end, int depthLimit) where T : IComparable
         {
             if (end - start <= 16)
             {
@@ -427,7 +427,12 @@ namespace Algebra_II_TP02
             if (depthLimit == 0)
             {
                 Heap(array, start, end);
+                return;
             }
+
+            int partition = QuickPartition(array, start, end - 1);
+            IntroSort(array, start, partition, depthLimit - 1);
+            IntroSort(array, start, partition + 1, depthLimit - 1);
         }
         #endregion
 

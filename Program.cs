@@ -7,7 +7,7 @@
             int[] array = { 9, 2, 3, 4, 1, 4, 5, 10 };
 
             PrintArray("Desordenado:", array);
-            Sorting.Heap(array);
+            Sorting.Intro(array);
             PrintArray("Ordenado:", array);
 
         }
