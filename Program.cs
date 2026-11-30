@@ -1,14 +1,25 @@
-﻿namespace Algebra_II_TP02
+﻿using System.Diagnostics;
+
+namespace Algebra_II_TP02
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            int[] array = { 9, 2, 3, 4, 1, 4, 5, 10 };
+            Random rand = new Random();
+
+            int[] array = new int[10000];
+            for (int i = 0; i < array.Length; i++)
+            {
+                array[i] = rand.Next(0, 10000);
+            }
 
             PrintArray("Desordenado:", array);
-            Sorting.Gnome(array);
+            Stopwatch time = Stopwatch.StartNew();
+            Sorting.Insertion(array);
+            time.Stop();
             PrintArray("Ordenado:", array);
+            Console.WriteLine("Tiempo utilizado: " + time.Elapsed.Milliseconds + "ms");
 
         }
 
